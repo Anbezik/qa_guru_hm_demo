@@ -9,7 +9,7 @@ import static com.codeborne.selenide.Selenide.*;
 public class PracticeFormTest extends TestBase{
 
     @Test
-    void successfulForm() {
+    void successFulForm() {
         open(BASE_URL + "automation-practice-form");
         $("h5").shouldHave(text("Student Registration Form"));
         $("#firstName").setValue("Андрей");
@@ -43,4 +43,22 @@ public class PracticeFormTest extends TestBase{
         $(".table-responsive").$(byText("State and City")).parent().shouldHave(text("NCR Delhi"));
         $("#closeLargeModal").click();
     }
+
+    @Test
+    void successShortForm() {
+        open(BASE_URL + "automation-practice-form");
+        $("h5").shouldHave(text("Student Registration Form"));
+        $("#firstName").setValue("Андрей");
+        $("#lastName").setValue("Старуш");
+        $("#genterWrapper").$(byText("Male")).click();
+        $("#userNumber").setValue("8800100101");
+        $("#submit").click();
+
+        $("#example-modal-sizes-title-lg").shouldHave(text("Thanks for submitting the form"));
+        $(".table-responsive").$(byText("Student Name")).parent().shouldHave(text("Андрей Старуш"));
+        $(".table-responsive").$(byText("Gender")).parent().shouldHave(text("Male"));
+        $(".table-responsive").$(byText("Mobile")).parent().shouldHave(text("8800100101"));
+        $("#closeLargeModal").click();
+    }
+
 }

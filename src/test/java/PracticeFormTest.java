@@ -1,7 +1,6 @@
 import org.junit.jupiter.api.Test;
 
-import static com.codeborne.selenide.Condition.hidden;
-import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 
@@ -59,6 +58,36 @@ public class PracticeFormTest extends TestBase{
         $(".table-responsive").$(byText("Gender")).parent().shouldHave(text("Male"));
         $(".table-responsive").$(byText("Mobile")).parent().shouldHave(text("8800100101"));
         $("#closeLargeModal").click();
+    }
+    @Test
+    void emptyFormTest() {
+        open(BASE_URL + "automation-practice-form");
+        $("#submit").click();
+
+        $(".table-responsive").shouldNot(exist);
+        $(byText("Thanks for submitting the form")).shouldNotBe(visible);
+    }
+
+    @Test
+    void firstNameEmpty() {
+        open(BASE_URL + "automation-practice-form");
+        $("#lastName").setValue("Старуш");
+        $("#genterWrapper").$(byText("Male")).click();
+        $("#userNumber").setValue("8800100101").pressEnter();
+
+        $(".table-responsive").shouldNot(exist);
+        $(byText("Thanks for submitting the form")).shouldNotBe(visible);
+    }
+
+    @Test
+    void lastNameEmpty() {
+        open(BASE_URL + "automation-practice-form");
+        $("#firstName").setValue("Андрей");
+        $("#genterWrapper").$(byText("Male")).click();
+        $("#userNumber").setValue("8800100101").pressEnter();
+
+        $(".table-responsive").shouldNot(exist);
+        $(byText("Thanks for submitting the form")).shouldNotBe(visible);
     }
 
 }
